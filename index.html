@@ -1,0 +1,306 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Jhinna · Automation people can trust</title>
+<meta name="description" content="Jhinna, operations and automation specialist. Checkable numbers, working rebuilds you can run, and how each automation knows when to stop.">
+<style>
+:root{
+  --bg:#fbfaf7; --surface:#ffffff; --ink:#1d1f23; --muted:#4f5560; --line:#dcd8cf;
+  --accent:#0f5f57; --accent-ink:#ffffff; --tint:#e8f2ef; --warn:#7a4a00; --warn-tint:#fbf1df;
+  --code:#f1efe9;
+}
+@media (prefers-color-scheme: dark){
+  :root{
+    --bg:#121417; --surface:#1a1d21; --ink:#eceae4; --muted:#b4b8bf; --line:#33373d;
+    --accent:#6fd0c2; --accent-ink:#0b1715; --tint:#17302c; --warn:#f2c46d; --warn-tint:#2e2514;
+    --code:#22262b;
+  }
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif}
+a{color:var(--accent);text-underline-offset:3px}
+a:focus-visible{outline:3px solid var(--accent);outline-offset:2px;border-radius:3px}
+.skip{position:absolute;left:-999px;top:0;background:var(--accent);color:var(--accent-ink);padding:.5rem 1rem}
+.skip:focus{left:1rem;top:1rem}
+main,header,footer{max-width:62rem;margin:0 auto;padding:0 1.1rem}
+header{padding-top:2.4rem;padding-bottom:.5rem}
+h1{font-size:2.6rem;line-height:1.1;margin:0 0 .6rem;letter-spacing:-.01em}
+.pov{font-size:1.3rem;line-height:1.45;margin:0 0 .5rem;max-width:44rem}
+.role{color:var(--muted);margin:0 0 1rem}
+nav.toc ul{list-style:none;padding:0;margin:0;display:flex;flex-wrap:wrap;gap:.4rem .9rem;font-size:.95rem}
+section{padding:2.2rem 0 .6rem;border-top:1px solid var(--line);margin-top:1.6rem}
+h2{font-size:1.55rem;line-height:1.25;margin:0 0 .7rem}
+h3{font-size:1.12rem;margin:1.2rem 0 .35rem}
+p{margin:.5rem 0;max-width:46rem}
+.lede{color:var(--muted);max-width:46rem}
+.tiles{display:grid;grid-template-columns:1fr;gap:.9rem;margin:1.4rem 0 .4rem}
+@media (min-width:40rem){.tiles{grid-template-columns:1fr 1fr}}
+@media (min-width:62rem){.tiles{grid-template-columns:repeat(4,1fr)}}
+.tile{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:1rem 1rem .9rem;display:flex;flex-direction:column}
+.tile .num{font-size:1.65rem;font-weight:700;line-height:1.15;color:var(--ink)}
+.tile .what{margin:.35rem 0 .5rem;font-weight:600}
+.tile .how{font-size:.9rem;color:var(--muted);margin:0 0 .6rem;flex:1}
+.tile a{font-size:.92rem;font-weight:600}
+.table-wrap{overflow-x:auto;border:1px solid var(--line);border-radius:10px;background:var(--surface);margin:1rem 0}
+table{border-collapse:collapse;width:100%;min-width:44rem;font-size:.95rem}
+caption{text-align:left;padding:.8rem 1rem .2rem;font-weight:600}
+th,td{text-align:left;vertical-align:top;padding:.6rem .8rem;border-bottom:1px solid var(--line)}
+thead th{background:var(--tint);font-weight:650}
+tbody tr:last-child td,tbody tr:last-child th{border-bottom:0}
+tbody th{font-weight:600}
+.no{color:var(--warn);font-weight:600}
+.note{background:var(--warn-tint);border-left:4px solid var(--warn);padding:.7rem 1rem;border-radius:6px;max-width:46rem;margin:1rem 0}
+.note p{margin:.3rem 0}
+ul.facts{padding-left:1.2rem;max-width:46rem}
+ul.facts li{margin:.35rem 0}
+.cards{display:grid;grid-template-columns:1fr;gap:1rem;margin-top:1rem}
+@media (min-width:48rem){.cards{grid-template-columns:1fr 1fr}.cards .card:last-child:nth-child(odd){grid-column:1 / -1}}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:1rem 1.1rem}
+.card h3{margin-top:0}
+.card ul{padding-left:1.1rem;margin:.4rem 0}
+.card li{margin:.25rem 0}
+.label{font-size:.82rem;text-transform:uppercase;letter-spacing:.06em;color:var(--muted);font-weight:650;margin:.8rem 0 .2rem}
+code,pre{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:.88rem}
+code{background:var(--code);padding:.1rem .3rem;border-radius:4px}
+pre{background:var(--code);padding:.6rem .8rem;border-radius:6px;overflow-x:auto;margin:.3rem 0}
+article.essay{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:1.1rem 1.3rem;max-width:48rem}
+article.essay h3{margin-top:0}
+ol.habits{padding-left:1.3rem;max-width:48rem}
+ol.habits li{margin:.8rem 0}
+ol.habits .ev{display:block;font-size:.9rem;color:var(--muted)}
+.offer{background:var(--tint);border-radius:10px;padding:1.1rem 1.3rem;max-width:48rem}
+.offer ul{padding-left:1.2rem}
+footer{border-top:1px solid var(--line);margin-top:2.4rem;padding-top:1.2rem;padding-bottom:3rem;color:var(--muted);font-size:.95rem}
+footer ul{list-style:none;padding:0;display:flex;gap:1.2rem;flex-wrap:wrap}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<header>
+  <h1>Jhinna</h1>
+  <p class="pov">I build operations automation people can trust. It shows its work, and it stops to ask a person before a risky change.</p>
+  <p class="role">Operations and automation specialist. Bilingual in English and Spanish.</p>
+  <nav class="toc" aria-label="On this page">
+    <ul>
+      <li><a href="#math">The math</a></li>
+      <li><a href="#run">See it run</a></li>
+      <li><a href="#think">How I think</a></li>
+      <li><a href="#habits">Habits</a></li>
+      <li><a href="#trial">Let's try it</a></li>
+    </ul>
+  </nav>
+</header>
+
+<main id="main">
+  <h2 class="visually-hidden" style="position:absolute;left:-999px">Outcomes</h2>
+  <div class="tiles" role="list">
+    <div class="tile" role="listitem">
+      <div class="num">About 7-9 hours a week</div>
+      <p class="what">Manual work taken off a national retail field-sales team at handoff.</p>
+      <p class="how">How measured: my per-build estimates for the 4 weekly builds still running when I left. Where I was unsure, I counted low.</p>
+      <a href="#math">See the math</a>
+    </div>
+    <div class="tile" role="listitem">
+      <div class="num">~1 hour to 15 minutes</div>
+      <p class="what">Account setup for each new field rep on the same program.</p>
+      <p class="how">How measured: approximate time per rep, before and after. 20 reps were set up with it.</p>
+      <a href="#math">See the math</a>
+    </div>
+    <div class="tile" role="listitem">
+      <div class="num">46% to 62%</div>
+      <p class="what">Gross margin on fulfilled orders at a payments-hardware company, in 3 months.</p>
+      <p class="how">How measured: the company's quarterly finance report.</p>
+      <a href="#earlier">See how it was measured</a>
+    </div>
+    <div class="tile" role="listitem">
+      <div class="num">~10 a month to ~1</div>
+      <p class="what">Customs holds and broker rejections at the same company.</p>
+      <p class="how">How measured: approximate monthly counts, before and after automating the customs paperwork.</p>
+      <a href="#earlier">See how it was measured</a>
+    </div>
+  </div>
+
+  <section id="math" aria-labelledby="math-h">
+    <h2 id="math-h">The math</h2>
+    <p class="lede">Two outside reviews of my portfolio said the same thing. The work looked real, but they could not check a number. This section is the check.</p>
+    <p>These builds ran on a national retail field-sales program in the US, Canada and Mexico. I worked alongside four teams there. Every figure below is an approximate time from my own records. Where something was never counted, the table says so.</p>
+
+    <div class="table-wrap">
+      <table>
+        <caption>Time saved per build, field-sales program</caption>
+        <thead>
+          <tr>
+            <th scope="col">Build</th>
+            <th scope="col">Manual time before</th>
+            <th scope="col">Time saved</th>
+            <th scope="col">How long it ran while I was there</th>
+            <th scope="col">Still running at handoff (May 2026)</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><th scope="row">Mexico promoter deck</th><td>4-6 h a week</td><td>About 90% of that: 3.6-5.4 h a week</td><td>2-4 weeks</td><td>Yes</td></tr>
+          <tr><th scope="row">Weekly sell-out ingest</th><td>2-3 h a week</td><td>2-3 h a week</td><td>About 1 month</td><td>Yes</td></tr>
+          <tr><th scope="row">Carrier-card expense reconciliation (US and Canada)</th><td>Not recorded</td><td>About 30 min to 1 h a week. I count 30 min.</td><td>9+ months</td><td>Yes</td></tr>
+          <tr><th scope="row">Partner sales consolidation</th><td>Not recorded</td><td>About 30 min a week</td><td>9+ months</td><td>Yes</td></tr>
+          <tr><th scope="row">Weekly leadership deck (11 slides)</th><td>3+ h a week</td><td>Down to under 5 min: about 2.9 h a week</td><td>About 13 weeks</td><td class="no">No. It stopped before handoff.</td></tr>
+          <tr><th scope="row">Field-rep account setup</th><td>About 1 h per rep</td><td>Down to 15 min: 45 min per rep</td><td>20 reps set up with it</td><td>Not recorded</td></tr>
+          <tr><th scope="row">Dealer data transform</th><td>Not recorded</td><td>6-8 h a quarter, about 25 h a year</td><td>Number of quarters not recorded</td><td>Not recorded</td></tr>
+          <tr><th scope="row">Distribution-group management</th><td>Not recorded</td><td>About 25 h a year</td><td>Not recorded</td><td>Not recorded</td></tr>
+          <tr><th scope="row">Quarterly summary</th><td>2 h a quarter</td><td>Down to 15 min</td><td>Not recorded</td><td>Not recorded</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <ul class="facts">
+      <li><strong>Weekly load at handoff.</strong> The four builds marked Yes add up to 6.6-9.4 hours a week. I round that to about 7-9.</li>
+      <li><strong>Hours actually saved while I was there.</strong> Counting only known runs, about 130-150 hours.</li>
+      <li><strong>What I did not count.</strong> I have no before-and-after counts of reporting errors. So I describe the checks instead of claiming a percentage (see <a href="#habits">habits</a>).</li>
+      <li><strong>What I took down.</strong> Earlier versions of my résumé carried three headline numbers I could not back with counts. I retired them. This page is the current record.</li>
+    </ul>
+
+    <h3 id="earlier">Earlier work: a payments-hardware company</h3>
+    <ul class="facts">
+      <li>Our fulfillment operation went from 46% to 62% gross margin on fulfilled orders in three months. The figure comes from the quarterly finance report. The work was mapping the workflow end to end, tracing where margin leaked through NetSuite reports and ShipHero integrations, and aligning our 3PLs with our internal processes.</li>
+      <li>Customs holds and broker rejections went from about 10 a month to about 1. That followed automating HTS code standardization, commercial invoices and bill of lading generation.</li>
+      <li>Neither has a public artifact. Both are approximate and from my own records.</li>
+    </ul>
+  </section>
+
+  <section id="run" aria-labelledby="run-h">
+    <h2 id="run-h">See it run</h2>
+    <p class="lede">You can run each of these in a couple of minutes. None of them asks you to sign in anywhere.</p>
+    <div class="note">
+      <p><strong>Plainly:</strong> the first four are from-scratch rebuilds of pieces of my work on the field-sales program. They run on invented data, generated from a seed. No employer code or data is in them.</p>
+      <p>I held the design: the data flow, the edge cases and the checks. Much of the code was written with AI pair-programming tools.</p>
+    </div>
+
+    <div class="cards">
+      <div class="card">
+        <h3><a href="https://github.com/nacrissi/weekly-report-autopilot">weekly-report-autopilot</a></h3>
+        <p>A weekly 11-slide leadership deck built from six data sources. If any blocking check fails, it refuses to build and names the problem.</p>
+        <p class="label">What to look for</p>
+        <ul>
+          <li>The refusal: one unknown store id in the sell-out data, and the build stops with <code>ST-999</code> named.</li>
+          <li>The summary tab is <code>SUMIFS</code> formulas over the raw rows, so you can click a number and see how it was reached.</li>
+          <li>The <a href="https://github.com/nacrissi/weekly-report-autopilot/blob/main/docs/img/demo.gif">demo GIF</a> and the <a href="https://github.com/nacrissi/weekly-report-autopilot/tree/main/docs/img">slide screenshots</a>.</li>
+        </ul>
+        <p class="label">Run it</p>
+        <pre><code>npm run demo:broken</code></pre>
+      </div>
+
+      <div class="card">
+        <h3><a href="https://github.com/nacrissi/roster-reconciler">roster-reconciler</a></h3>
+        <p>One roster, four systems that never agree. It plans every fix, holds the risky ones for a person, and is safe to run twice.</p>
+        <p class="label">What to look for</p>
+        <ul>
+          <li>Dry run is the default. Writing takes <code>--apply</code> and an approver on an allowlist.</li>
+          <li>New accounts wait for 2FA. Removals wait for a person if a group would lose more than 20% at once.</li>
+          <li>The second apply changes nothing. See the <a href="https://github.com/nacrissi/roster-reconciler/blob/main/docs/sample-output/demo-output.txt">full demo output</a> and the <a href="https://github.com/nacrissi/roster-reconciler/blob/main/docs/sample-output/audit-log-sample.jsonl">audit log sample</a>.</li>
+          <li>Honest limit: the Apps Script adapter is a reference sketch. The tests do not run it.</li>
+        </ul>
+        <p class="label">Run it</p>
+        <pre><code>npm run demo</code></pre>
+      </div>
+
+      <div class="card">
+        <h3><a href="https://github.com/nacrissi/record-linkage-toolkit">record-linkage-toolkit</a></h3>
+        <p>Matches messy store names from field reports to a clean master list in five passes. When two stores are too close to call, it sends the row to a person. Their decision becomes a rule for the next run.</p>
+        <p class="label">What to look for</p>
+        <ul>
+          <li>The fuzzy pass needs a clear winner, not only a high score.</li>
+          <li>Thresholds were tuned on a different seed from the one it reports on.</li>
+          <li>Every match records which pass made it and its score, so a reviewer can check the weakest first.</li>
+        </ul>
+        <p class="label">Run it</p>
+        <pre><code>make demo</code></pre>
+      </div>
+
+      <div class="card">
+        <h3><a href="https://github.com/nacrissi/sales-restatement-reconciler">sales-restatement-reconciler</a></h3>
+        <p>Weekly sales files arrive late and get revised. The newest file owns each week, and what it replaces is set to zero, so nothing is counted twice.</p>
+        <p class="label">What to look for</p>
+        <ul>
+          <li>The trap, shown beside the fix: adding the files up gets 2 of 10 weeks right. See the <a href="https://github.com/nacrissi/sales-restatement-reconciler/blob/main/docs/sample-output/demo-output.txt">full demo output</a>.</li>
+          <li>A file with the wrong numbering system in its store column is refused whole, with the line and the reason.</li>
+          <li>The known-answer check is fed a planted fault, to prove it can fail. The second run changes nothing.</li>
+          <li>Honest limit: the Apps Script adapter is a reference sketch. The tests do not run it.</li>
+        </ul>
+        <p class="label">Run it</p>
+        <pre><code>npm run demo</code></pre>
+      </div>
+
+      <div class="card">
+        <h3><a href="https://github.com/nacrissi/bellhaven-crm-sync">bellhaven-crm-sync</a></h3>
+        <p>Keeps a CRM's record of who owns each facility in line with the operator's website. It proposes each fix with evidence. It writes to the CRM only after a person approves it in a local review app.</p>
+        <p class="label">What to look for</p>
+        <ul>
+          <li>A PO Box is left alone, because overwriting it could redirect billing mail.</li>
+          <li>A broken scrape proposes nothing, so an outage never reads as closed facilities.</li>
+          <li>Every write is read back and logged. Built to a written brief and tested offline against a saved snapshot.</li>
+        </ul>
+        <p class="label">Run it</p>
+        <pre><code>python -m pytest -q</code></pre>
+      </div>
+    </div>
+  </section>
+
+  <section id="think" aria-labelledby="think-h">
+    <h2 id="think-h">How I think</h2>
+    <article class="essay">
+      <h3>The rule was right. The date was wrong.</h3>
+      <p>In November I rebuilt lead intake for a Houston moving company after their old automations stopped. The new engine pulls calls, texts and website forms into one card per customer in their CRM.</p>
+      <p>The problem showed up in the task list. The engine made follow-up tasks for anyone who had gone quiet, including people who last talked to the team before I started. A sales team that opens a list full of old names stops trusting the list.</p>
+      <p>The fast fix was to clear tasks by age. That is quick and hard to undo. I chose a stricter rule instead: a task has to prove it is still live. It needs a call, text, email or form, from either side, on or after the later of two dates: 14 days ago, or the day the system went live. Confirmed bookings are exempt. A customer who booked early can go quiet for good reasons.</p>
+      <p>The cost was discipline in the code. Every place that creates a task now has to say when the contact happened. A check fails if a new one skips it.</p>
+      <p>Before applying anything, I ran the audit read-only. It marked 24 open tasks as stale. I read them before acting. Eight had real contact in the two days before go-live. They were stale only because of my cutoff. I moved the cutoff back two days, and those eight kept their tasks.</p>
+      <p>The same pass caught a quieter risk. The audit also closes linked tasks in a separate task service once they are gone. A failed read, like a network error or a permissions error after a key change, could have looked like "gone." Now a task closes only on a real not-found answer, a 404 or 410. Anything else leaves it open.</p>
+      <p>Quiet deals follow the same thinking. A deal with a move in the next week gets a follow-up task and is never marked Lost. Any confirmation, deposit or booking text holds a deal open. The cleanup runs as a preview first, and every change it makes can be undone.</p>
+    </article>
+  </section>
+
+  <section id="habits" aria-labelledby="habits-h">
+    <h2 id="habits-h">Habits that make automation trustworthy</h2>
+    <ol class="habits">
+      <li><strong>Dry run before any write.</strong> Every change starts as a plan a person can read.
+        <span class="ev">Evidence: roster-reconciler's default mode; dry runs and confirmation gates on every write on the field-sales program; the moving company's preview-then-apply cleanup.</span></li>
+      <li><strong>Refuse to build on bad data.</strong> A wrong number in front of leadership costs more than a late deck.
+        <span class="ev">Evidence: weekly-report-autopilot's seven blocking checks; bellhaven-crm-sync logs a broken run as aborted; at the moving company a failed read never drops or closes a task.</span></li>
+      <li><strong>Raw data in, math left in visible formulas.</strong> Anyone on the team can click a cell and see how a number was reached, without me in the room.
+        <span class="ev">Evidence: every field-sales automation wrote raw data and left the math as in-cell formulas; the rebuild's summary tab is <code>SUMIFS</code> over raw rows.</span></li>
+      <li><strong>Confirmation gates and an audit log.</strong> Risky changes wait for a named person, and every change keeps a record of who, when, before and after.
+        <span class="ev">Evidence: per-group confirmation gates and a full audit log on the distribution-group reconciliation; approver allowlist in roster-reconciler; approve-then-write in bellhaven-crm-sync.</span></li>
+      <li><strong>Refuse to guess.</strong> When the data cannot decide, a person does, and the tool says why.
+        <span class="ev">Evidence: record-linkage-toolkit sends close calls to triage; bellhaven-crm-sync flags a facility for a rep instead of guessing its new owner.</span></li>
+      <li><strong>SOP and team handoff.</strong> The work is done when the team runs it without me.
+        <span class="ev">Evidence: an SOP for each field-sales automation, with team training before I left; the moving company's system handed over on their own accounts with a runbook.</span></li>
+    </ol>
+  </section>
+
+  <section id="trial" aria-labelledby="trial-h">
+    <h2 id="trial-h">Let's try it</h2>
+    <div class="offer">
+      <p>The fastest way to check my work is a small paid trial.</p>
+      <ul>
+        <li>One workflow, about one week.</li>
+        <li>We agree on a written scope first.</li>
+        <li>You see a dry run before anything writes to your systems.</li>
+        <li>I hand it off running on your accounts, with a runbook your team can follow.</li>
+      </ul>
+      <p>Send me a note on <a href="https://www.linkedin.com/in/jhinna">LinkedIn</a> with the workflow you would pick.</p>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <ul>
+    <li><a href="https://www.linkedin.com/in/jhinna">LinkedIn: linkedin.com/in/jhinna</a></li>
+    <li><a href="https://github.com/nacrissi">GitHub: github.com/nacrissi</a></li>
+  </ul>
+  <p>Numbers on this page come from my own records and were checked on 2026-12-18.</p>
+</footer>
+</body>
+</html>
